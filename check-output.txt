@@ -1,0 +1,24 @@
+One right angle, t=1. Midpoints with |h x/4| <= pi.
+h             no flip      doubled step difference
+0.5           0.534854892    1.31e-10
+0.25          0.534842286    1.28e-10
+0.125         0.534839804    1.27e-10
+0.0625        0.534839224    1.27e-10
+window limit  0.534839034    full line 0.500000000
+Fraction of the limiting mean in |y| <= pi: 0.902823333580    2 Si(2 pi)/pi = 0.902823333580
+
+Two equal leading terms, centers -1 and 1, rho=1/2.
+Every cell with |midpoint| <= 12, 4*pi*t/h=2+rho*h.
+beta   h             no flip      doubled step difference
+0      0.0625        0.164050585    1.27e-09
+0      0.015625      0.164472370    1.27e-09
+0      0.00390625    0.164577728    1.27e-09
+window limit         0.164612823    full line 0.160804560
+0.25   0.0625        0.256356586    1.82e-09
+0.25   0.015625      0.256068239    1.94e-09
+0.25   0.00390625    0.255996141    1.97e-09
+window limit         0.255972196    full line 0.250000000
+0.5    0.0625        0.399353587    2.58e-09
+0.5    0.015625      0.398369347    2.96e-09
+0.5    0.00390625    0.398119094    3.06e-09
+window limit         0.398035609    full line 0.388670569

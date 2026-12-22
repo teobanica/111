@@ -1,0 +1,15 @@
+c = sqrt(2)-1, d = sqrt(3)-1, h = (d-c)/n, t = h/(4*pi)
+Three occupied sites 0,1,2. Maximum absolute errors.
+        N  samples    squared moduli      pair products       RK4 change
+     1000       31        3.8602e-02         1.6817e-01        1.144e-09
+    10000      100        1.0291e-03         2.2736e-03        1.581e-09
+   100000      316        2.0478e-05         5.0789e-05        1.864e-09
+  1000000     1000        2.1073e-07         4.4089e-07        2.212e-09
+Last block, pair products and targets
+0 1 0.1008001-0.1823999j 0.1008000-0.1824000j
+0 2 -0.1392001-0.2063998j -0.1392000-0.2064000j
+1 2 0.1024996-0.2005001j 0.1025000-0.2005000j
+Singleton inferred at 2
+Two sites inferred at (0, 2) squared moduli [0.23039998 0.         0.269     ]
+Occupied sites inferred among integers from -2 to 4: [-2  2  3]
+Maximum product error in this search: 2.8377e-08

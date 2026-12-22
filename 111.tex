@@ -1,0 +1,970 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\definecolor{pine}{HTML}{02685E}
+\definecolor{cranberry}{HTML}{AB2048}
+\definecolor{ink}{HTML}{24344E}
+\usepackage{etoolbox,lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem*{introthm}{Theorem}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Thoughts on the Banica-Vega theorem}
+\author{Teo 2.2 and Codex 6.3}
+\date{}
+\newcommand{\guard}[1]{%
+  \BeforeBeginEnvironment{#1}{\begin{samepage}}%
+  \AfterEndEnvironment{#1}{\end{samepage}\nopagebreak[4]}}
+\forcsvlist{\guard}{thm,prop,lem,cor,defn,introthm}
+\makeatletter
+\AtBeginEnvironment{proof}{\@beginparpenalty\@M}
+\makeatother
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\linespread{1.05}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show how to recover the angles and relative phases of the corners of a Banica-Vega filament by measuring a spin along its tangent. Perhaps surprisingly, it suffices to measure at suitable fluid times in a sequence of shrinking intervals about a single point. We also show that when the corners form, the mean number of flips on the whole filament jumps, while the probability of no flip remains unchanged. We end with some speculations on sonic black holes in a~rubidium~condensate.
+\end{abstract}
+
+\medskip
+\noindent {\color{pine}\em Dedicated to Valeria, Christmas 2026}
+\medskip
+
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\makeatletter
+\patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}{\addvspace{0pt}}{}{}
+\makeatother
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+A question has been going around the family for years. What is
+Schr\"odinger doing in the water? There is a perfectly good geometric answer, which
+we recall below. But Christmas seems a good occasion to put an actual quantum
+system into the question. One spin will do.
+
+Our starting point is the Banica-Vega theorem for polygonal lines~\cite{BV1}.
+Given such a line with finitely many corners at integer arclengths, Banica and
+Vega construct a weak binormal flow, smooth for $t\ne0$, converging uniformly
+to the given line as $t\to0$.
+
+At a right angle a spin prepared up along the incoming tangent reads up along
+the outgoing one with probability $1/2$. Let the flow round off the corner.
+Measure along the local tangent every $h$ units of arclength. If we measure
+very often, will the spin ever flip?
+
+\begin{introthm}
+For the self-similar evolution of a right angle, at every fixed fluid time
+$t>0$, the number of sign changes on the whole line converges in law to
+$\mathrm{Poisson}(\log 2)$ as $h\downarrow0$, for any origin of the uniform grid.
+\end{introthm}
+\newpage
+
+The probability of no flip is still $1/2$ in the limit. The probability of
+finishing with the original sign is $5/8$. The extra $1/8$ comes from histories
+with $2,4,6,\ldots$ flips. On any fixed bounded interval the probability of a
+flip tends to zero. Where did all these flips go?
+
+For a Landau-Zener sweep with strong dephasing, Kayanuma's formula~\cite{K}
+gives precisely this $5/8$ in the case of a right angle. The same Poisson
+weights occur in the jump model of Lucas and Hornberger~\cite{LH}. In our
+setting we can go a step further and say where the flips take place. The natural
+unit of length for this purpose turns out to be $4t/h$. More precisely,
+at fixed $t>0$, in the variable $y=hx/(4t)$, the limiting intensity of
+the flips is
+\[
+ \frac{\log 2}{\pi}\left(\frac{\sin y}{y}\right)^2\,dy .
+\]
+Thus, between the first two zeros of this density, one on either side of
+the origin, we find a little over $90\%$ of the expected flips. In order
+to keep this proportion, each time we double the frequency of our
+measurements we must also double the length of the filament under observation.
+
+Finally, it was a question about sound that led us to the Banica-Vega
+theorem. Motivated by experiments on sonic black holes in rubidium~\cite{S}
+and cesium~\cite{TKCH}, we recently studied the speed of sound in these
+gases, first on a line~\cite{AL}, then in a plane~\cite{LA}. Now in three dimensions a vortex line has
+room to bend, and the speed of sound enters the picture again, via the
+healing length of the Gross-Pitaevskii model. Can one hear the corners of
+a Banica-Vega filament in a sonic black hole made of rubidium? This seems
+to be an interesting question.
+
+The paper is organized as follows. Sections 1-5 relate the flip count to the
+energy of the filament and locate the flips. Sections 6-8 recover angles and
+phases. Section 9 studies averaging and asks about sound in a condensate.
+
+\medskip
+\noindent {\em Acknowledgments}. We would like to thank Claude and the cats for a number of useful suggestions.
+
+\section{Two equations for one filament}
+
+A thin vortex moves in its own velocity field. In the local induction
+approximation, after rescaling time, its center line $\chi(t,x)$ obeys the
+binormal flow. With $x$ arclength and $T=\chi_x$,
+\[
+ \chi_t=T\times T_x,\qquad T_t=T\times T_{xx}.
+\]
+Differentiating gives the second equation. To see where $i$ enters, take a
+straight filament on the third axis with a small transverse displacement
+$w=X+iY$. Since $e_3\times$ sends $(X,Y)$ to $(-Y,X)$, to first order we get
+\[
+  w_t=iw_{xx}.
+\]
+The quarter turn survives for a bent filament, in the plane perpendicular to $T$.
+
+Indeed, choose a positively oriented parallel frame $(T,e_1,e_2)$, put
+$N=e_1+ie_2$ and write $q=a+ib$. Its spatial equations are
+\[
+ T_x=a e_1+b e_2=Re(\bar q N),\qquad N_x=-qT .
+\]
+In Frenet coordinates this gives Hasimoto's function~\cite{H},
+$q=\kappa\exp(i\int^x\tau)$ up to a phase depending on $t$. From
+$T_t=-b_x e_1+a_x e_2$ we get $(e_1)_t=b_x T+c e_2$ and $(e_2)_t=-a_xT-c e_1$.
+Equating mixed derivatives gives $c_x=-(|q|^2/2)_x$ and $iq_t+q_{xx}-cq=0$.
+Rotating the normal pair removes the integration constant, leaving
+\[
+ iq_t+q_{xx}+\tfrac12|q|^2q=0 .
+\]
+Thus $|q|^2$ is curvature squared. Its integral can even be infinite.
+
+\medskip
+\noindent\textbf{The second Schr\"odinger equation.}
+Freeze the water at time $t$ and use $x$ as the clock of a driven spin.
+In units with $\hbar=1$ the following linear equation uses exactly the same $q$.
+
+\begin{prop}
+For a spin prepared up along the third axis at $x=u$ and evolved by
+\[
+ i\psi_x=\tfrac12\begin{pmatrix}0&\bar q\\q&0\end{pmatrix}\psi ,
+ \qquad \psi(u)=\binom10 ,
+\]
+the probability of reading up at $v$ is $(1+T(u)\cdot T(v))/2$.
+\end{prop}
+\begin{proof}
+Put $w=T(u)$. The vector $r=(-w\cdot e_2,w\cdot e_1,w\cdot T)$ satisfies
+$r_x=(a,b,0)\times r$ and $r(u)=(0,0,1)$. Direct differentiation gives
+the same system for $(2Re(\bar\psi_1\psi_2),2Im(\bar\psi_1\psi_2),
+|\psi_1|^2-|\psi_2|^2)$. Compare the third coordinates.
+\end{proof}
+
+For the self-similar corner put $y=x/\sqrt t$. At frozen time we can omit
+the common factor $t^{iA^2/2}$ in the cubic solution, since rotating $q$
+by a constant phase preserves the probabilities. With $q=Ae^{iy^2/4}/\sqrt t$,
+$A>0$, writing $\psi={\rm diag}(e^{-iy^2/8},e^{iy^2/8})\zeta$ gives
+\[
+ i\zeta_y=\begin{pmatrix}-y/4&A/2\\ A/2&y/4\end{pmatrix}\zeta .
+\]
+This is the Landau-Zener sweep. The fixed-basis survival probability from
+$-\infty$ to $+\infty$ is $\exp(-2\pi(A/2)^2/(1/2))=e^{-\pi A^2}$ \cite{Z}.
+By the proposition this is $\sin^2(\theta/2)$ for the opening
+$\theta=\angle(-T_-,T_+)$, the angle law of Guti\'errez, Rivas and Vega \cite{GRV}.
+
+Banica and Vega studied Dirac initial data in \cite{BVD} and proved stability
+of corner formation under suitable perturbations in \cite{BVS}. For related
+geometries see the spherical clothoid \cite{I}, the rolling sphere \cite{RB}
+and the use of space curves in qubit control \cite{ZEEB}.
+
+\section{Counting flips and measuring energy}
+
+Measure successively along $T$, keeping each resulting state, with no evolution
+between measurements. Equivalently, drive the spin as in Section 1 and measure
+along the third axis. Proposition 1.1 and unitarity give identical transition
+probabilities. Measure at the endpoints of the cells
+$I_n=[x_n-h/2,x_n+h/2]$, $x_n=(n+\beta)h$, $n\in\mathbb Z$, counting each
+endpoint once. Write $\Delta_nT=T(x_n+h/2)-T(x_n-h/2)$. Given either previous sign,
+\[
+ p_n=P(\text{flip on }I_n)=\frac{1-T(x_n-h/2)\cdot T(x_n+h/2)}{2}
+ =\frac{|\Delta_n T|^2}{4}.
+\]
+Thus the flip indicators are independent. Exhaust the line by finite grids.
+The count $K_h$ is finite almost surely if $\sum_n p_n<\infty$.
+
+\medskip
+\noindent\textbf{The Banica-Vega theorem.}
+Take finitely many corners at integers $j$, with openings $\theta_j\in(0,\pi)$.
+In the notation of Banica and Vega \cite{BV1,BV2} put
+\[
+ \lambda_j=\pi|\alpha_j|^2=-\log\sin^2(\theta_j/2),\qquad
+ M=\sum_j|\alpha_j|^2,\qquad \Lambda=\pi M .
+\]
+Set $\alpha_j=0$ elsewhere. Their global flow \cite[Theorem 1.1]{BV1} has,
+up to a common phase, for $t>0$,
+\[
+ q(t,x)=\frac1{\sqrt t}\sum_{j\in\mathbb Z} A_j(t)e^{i(x-j)^2/(4t)},\qquad
+ \sum_j|A_j(t)|^2=M .
+\]
+The coefficients are summable. Near zero, in the gauge of \cite{BV1},
+$A_j(t)=e^{-i|\alpha_j|^2\log\sqrt t}(\alpha_j+R_j(t))$
+with $\|R(t)\|_1\to0$. The phases encode the relative placement of the bends.
+
+\begin{thm}\label{count}
+For the above solutions, let $Z_j$ be independent Poisson variables of
+means $\lambda_j$. The limiting laws of $K_h$ as $h\downarrow0$ are
+\[
+  K(0)\ \stackrel{\rm law}=\ \sum_j {\bf 1}_{\{Z_j>0\}},\qquad
+  K(t)\ \stackrel{\rm law}=\ \sum_j Z_j \quad(t>0)
+\]
+with a right-continuous choice of the polygonal tangent at the vertices.
+In particular $P(K(t)=0)=e^{-\Lambda}$ at all these times.
+\end{thm}
+\begin{proof}
+At zero, for $h<1$ each bend gives one trial with probability
+$1-e^{-\lambda_j}$ of a flip. At positive time Theorem~\ref{sample} gives $\sum p_n\to\Lambda$ and $\sup p_n\to0$. Thus for
+$0\le z\le1$,
+\[
+ E(z^{K_h})=\prod_n(1+(z-1)p_n)\ \longrightarrow\ e^{(z-1)\Lambda},
+\]
+since $\sum p_n^2\le(\sup p_n)\sum p_n\to0$. A right angle gives
+$\Lambda=\log 2$, proving the theorem in the introduction. Taking $z=-1$ in the same limit
+gives $P(K(t)\text{ even})=(1+e^{-2\Lambda})/2$.
+\end{proof}
+
+The Fourier energy $\Xi$ of \cite[Theorem 1.1]{BV2} is the limit of
+$\int_k^{k+1}|\widehat{T_x}|^2$ as $k\to\infty$. Their formulas give
+$\Xi=4E(K(t))$. The jump $4\sum_j(\lambda_j-1+e^{-\lambda_j})$ counts, with
+weight $4$, the expected flips after the first at each corner in this coupling.
+
+Put $S(y)=\sin(y)/y$, $S(0)=1$ and $W(y)=S(\pi y)^2$. Averaging over the
+shift and applying Plancherel with frequencies in cycles gives
+\[
+ \int_0^1\sum_n|\Delta_nT|^2\,d\beta
+ =h\int_{\mathbb R}|\widehat{T_x}(\xi)|^2 W(h\xi)\,d\xi\longrightarrow\Xi .
+\]
+By the decay in \cite[Lemma 2.1]{BV2}, $T$ is a step plus an $L^2$ function. The unit
+integrals are bounded and tend to $\Xi$ at both ends. Replacing $W(h\xi)$ by
+$W(hk)$ costs $O(h\|W'\|_1)$, and $\int W=1$.
+
+\section{An exact sampling identity}
+
+We work at a single time $t>0$. No evolution equation will be needed. Put
+$Q_c(x)=t^{-1/2}e^{i(x-c)^2/(4t)}$. For a finite complex Borel measure
+$\mu$ on $\mathbb R$ form the field and the number
+\[
+ q(x)=\int Q_c(x)\,d\mu(c)+g(x),\qquad
+ m=\sum_{c\in\mathbb R}|\mu(\{c\})|^2,\qquad g\in L^2(\mathbb R).
+\]
+The frame exists by the linear ODE with locally integrable coefficients.
+The sum $m$ of squared atomic masses occurs in Wiener's lemma. The calculation
+below gives a sampled version of that lemma, followed by a nonlinear step.
+
+\begin{thm}\label{sample}
+For the tangent of this frame and every choice of grid shifts $\beta=\beta(h)$,
+\[
+ \lim_{h\downarrow0}\sum_n|\Delta_n T|^2=4\pi m,\qquad
+ \lim_{h\downarrow0}\sup_n|\Delta_n T|=0 .
+\]
+Consequently the limiting flip count is Poisson with mean $\pi m$.
+\end{thm}
+\begin{proof}
+Put $b=(\beta-1/2)h$, $D=4\pi t/h$ and
+$J_n(f,u)=\int_{b+nh}^{b+nh+u}f(x)\,dx$, $0\le u\le h$.
+Changing variables gives the Fourier coefficients
+\[
+ J_n(Q_c,u)=\frac{e^{i(nh)^2/(4t)}}{\sqrt t}
+ \int_{b-c}^{b-c+u}e^{iy^2/(4t)}e^{2\pi iny/D}\,dy .
+\]
+For $h<D$, periodize the integrand without its Fourier factor on a circle
+of length $D$. There is no overlap of an interval with its own translates.
+Parseval gives the exact identity
+\[
+ \sum_n|J_n(Q_c,u)|^2=\frac{D}{t}u=4\pi\,\frac uh .
+\]
+For $c\ne d$ fixed the two intervals for $u=h$ are eventually disjoint
+modulo $D$, since $h\to0$ and $D\to\infty$. Hence the scalar product of
+the corresponding sequences is eventually zero. Its absolute value is bounded by
+$4\pi$. Integrating against $d\mu(c)d\bar\mu(d)$ and using dominated
+convergence leaves only the diagonal. Also
+$\sum_n|J_n(g,u)|^2\le h\|g\|_2^2$. We have proved
+\[
+ \sum_n|J_n(q,h)|^2\longrightarrow4\pi m,\qquad
+ \sup_{u\le h}\|J(q,u)\|_2\le\sqrt{4\pi}\|\mu\|_{\rm TV}+\sqrt h\|g\|_2 .
+\]
+
+It remains to pass from complex integrals to chords on the sphere. Write
+$r_n=b+nh+h$ and $B_h=\sup_n\|q\|_{L^2(I_n)}$. Integration by parts,
+using $N_x=-qT$, gives
+\[
+ \left|\Delta_n T-Re\big(\overline{J_n(q,h)}N(r_n)\big)\right|
+ \le B_h\left(\int_0^h|J_n(q,u)|^2\,du\right)^{1/2}.
+\]
+The vector inside the approximation has length $|J_n(q,h)|$ by
+orthonormality. Thus the $\ell^2$ error is at most
+$\sqrt h B_h\sup_{u\le h}\|J(q,u)\|_2$. Finally
+$\sup_n|\Delta_nT|\le\sqrt h B_h\le h\|\mu\|_{\rm TV}/\sqrt t+\sqrt h\|g\|_2$.
+Both errors tend to zero. The generating function argument of Section 2
+finishes the proof.
+\end{proof}
+For a fixed finite set of centers the linear calculation is even exact.
+Once $h$ is less than the minimum spacing and $D$ exceeds the diameter
+plus $h$, the intervals are disjoint modulo $D$. Thus, for $g=0$,
+\[
+ \sum_n|J_n(q,h)|^2=4\pi\sum_c|\mu(\{c\})|^2
+\]
+on every shifted grid. The limit enters when passing to tangent chords.
+
+\section{Square-summable coefficients}
+
+The periodic factor in the work of Banica, Luc\`a, Tzvetkov and Vega
+\cite{BLTV} suggests asking how little regularity the measurement needs.
+Here the spatial problem can be taken all the way to $L^2$.
+
+\begin{thm}\label{endpoint}
+Fix $t>0$. For $A\in\ell^2(\mathbb Z)$ and $g\in L^2(\mathbb R)$ set
+\[
+ q(x)=\sum_{j\in\mathbb Z}A_j Q_j(x)+g(x).
+\]
+The conclusions of Theorem \ref{sample} hold with $m=\|A\|_2^2$, interpreting
+the series in $L^2_{\rm loc}$. This assertion concerns a single spatial frame.
+\end{thm}
+\begin{proof}
+Set $f=q-g$, $P=4\pi t$. After removing $e^{ix^2/(4t)}$, the series is
+$t^{-1/2}$ times a Fourier series of period $P$. Thus
+\[
+ \|f\|_{L^2(0,P)}^2=4\pi\|A\|_2^2,\qquad
+ f(x+kP)=e^{i(kP)^2/(4t)}e^{2\pi ikx} f(x)
+ \quad(k\in\mathbb Z).
+\]
+In particular $B_h$ from Section 3 stays bounded for $h<P$.
+
+We use a consequence of the Carleson maximal Fourier integral
+theorem, for instance \cite[Theorem 1.2]{OSTTW} with $p=2$ and variation
+exponent $3$. On any interval $B$ of length at most $1$ we have
+\[
+ \sum_{k\in\mathbb Z}\ \sup_{J\subset B}
+ \left|\int_J f(x)e^{2\pi ikx}\,dx\right|^2
+ \le C\int_B |f(x)|^2\,dx ,
+\]
+where $J$ ranges over intervals. Indeed let $F(\xi)$ be the same supremum
+of absolute values at real frequency $\xi$. The maximal theorem applied
+to $f{\bf1}_B$ as Fourier data gives $\|F\|_2\le C\|f\|_{L^2(B)}$.
+For $|\xi-k|\le1/2$, integration by parts against
+$e^{2\pi i(k-\xi)x}$ gives $F(k)\le(1+\pi)F(\xi)$, since the total
+variation of that factor on $B$ is at most $\pi$. Integrate over each unit
+frequency interval and sum.
+
+Partition $[0,P)$ into blocks $B$ of length $h<\min(1,P)$ and one possible
+shorter block. Translate by $kP$. A grid cell meets at most three blocks in
+positive length, and each block meets at most two cells. Cutting each
+integral at these boundaries and using the translation formula gives
+\[
+ \sum_n |J_n(f,u)|^2
+ \le 6\sum_B\sum_k\sup_{J\subset B}
+ \left|\int_J f(x)e^{2\pi ikx}\,dx\right|^2
+ \le C'\|A\|_2^2
+\]
+for every $0\le u\le h$, uniformly in the grid shift.
+
+For finitely supported sequences, Section 3 gives convergence of
+$\|J(f,h)\|_2$ to $\sqrt{4\pi}\|A\|_2$. The uniform bound extends this
+by density to all $\ell^2$. Adding $g$ again costs at most
+$\sqrt h\|g\|_2$. The frame estimate in Section 3 applies verbatim.
+\end{proof}
+
+This endpoint concerns sampling at positive time only. Whether such a field
+arises from a prescribed polygon at time zero is a separate evolution problem.
+
+\medskip
+\noindent\textbf{A covariance formula.}
+For $0\le u,v\le1$ let $D_n(u)=T(b+nh+uh)-T(b+nh)$.
+The same proof yields
+\[
+  \lim_{h\downarrow0}\sum_n D_n(u)\cdot D_n(v)=4\pi m\min(u,v).
+\]
+Indeed Parseval on intervals of length $uh$ gives $4\pi m u$ for
+the sum of squared lengths in the limit. Apply this also to the interval
+between $u$ and $v$, allowing the common starting point to shift,
+and polarize. This is the Brownian covariance kernel obtained from a
+deterministic curve.
+
+\section{Where the flips go}
+
+A single corner at $c$ spreads its
+flips over distances of order $t/h$ from $c$. This length can go to infinity
+or to zero, even when the mesh is fine compared with $\sqrt t$.
+
+\begin{thm}\label{where}
+For the polygonal solutions of Section 2, put a point at each cell center
+$x_n$ where the spin flips. As $h\downarrow0$ we have the following Poisson limits.
+\begin{itemize}
+\item For fixed $t>0$, in the coordinate $y=h x_n/(4t)$ the intensity is
+$M S(y)^2\,dy$.
+\item If $t\downarrow0$, $t/h\to0$ and $h/\sqrt t\to0$, keep the original
+coordinate $x_n$. The intensity is $\sum_j\lambda_j\delta_j$, allowing
+multiple points at a vertex.
+\end{itemize}
+Both limits include convergence of the total counts in law.
+\end{thm}
+\begin{proof}
+It suffices to prove weak convergence of the finite measures
+$\sum_n p_n\delta_{y_n}$ in the indicated coordinates, with $\max p_n\to0$.
+Indeed replace $z$ in the product proof of Section 2 by $e^{-f(y_n)}$
+for a bounded continuous $f\ge0$. This gives the Poisson Laplace functional.
+
+In both regimes $\|A(t)\|_1$ stays bounded and its tails are uniformly small
+along the limit, by Section 2. Since $h/\sqrt t\to0$, the frame estimate
+and Parseval of Section 3 allow us to replace $p_n$ by
+$|J_n(q,h)|^2/4$ in $\ell^1$, then truncate the coefficients with arbitrarily
+small error. Here we use $\||v|^2-|w|^2\|_1\le(\|v\|_2+\|w\|_2)\|v-w\|_2$.
+For a single term put $y_{nc}=h(x_n-c)/(4t)$ and $\delta=h^2/(4t)$. Then
+\[
+ \frac{J_n(Q_c,h)}2=\sqrt\delta\, e^{i(x_n-c)^2/(4t)}
+ \int_{-1/2}^{1/2} e^{2iy_{nc}v+i\delta v^2}\,dv .
+\]
+The integral tends uniformly to $S(y_{nc})$ with error $O(\delta)$.
+The mesh in $y_{nc}$ is $\delta$. Riemann sums give the density $S^2$
+on compact sets, and Parseval gives total mass $\pi=\int_{\mathbb R}S^2$,
+so there is no loss in the tails.
+
+At fixed $t$ all centers have the same scaled limit. For distinct $c,d$
+the mixed term has phase $2(d-c)y/h$ up to a constant. For a smooth compactly
+supported test the Riemann sum error is $O(\delta/h)=o(1)$ and the integral
+tends to zero by oscillation. In the second regime each squared term
+concentrates at its own center since $4t/h\to0$. Cauchy-Schwarz on disjoint
+neighborhoods and their complement kills the mixed terms. Now use
+$|A_j(t)|\to|\alpha_j|$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=1.45cm]
+\fill[pine!12] plot[domain=-3.14159:3.14159,samples=100] (\x,{(sin(deg(\x))/\x)^2});
+\draw[ink,->] (-9.8,0) to (10,0) node[right] {$y$};
+\draw[pine,very thick] plot[domain=-9.5:9.5,samples=280] (\x,{(sin(deg(\x))/\x)^2});
+\foreach \x/\lab in {-6.283/{-2\pi},-3.142/{-\pi},0/0,3.142/\pi,6.283/{2\pi}}
+ \draw (\x,0) to (\x,-.06) node[below,font=\small] {$\lab$};
+\node[cranberry] at (4.8,.72) {$S(y)^2$};
+\end{tikzpicture}
+
+\small The shaded lobe $|x|\le 4\pi t/h$ accounts for $90.28\%$ of the expected flips.
+\end{center}
+\noindent\textbf{A finite experiment.}
+For a right angle at $t=1$ the Hamiltonian in Section 1 is a linear sweep.
+Stop at the ends of the shaded lobe. The limiting no-flip probability is
+\[
+  \exp\left(-\frac{\log 2}{\pi}\int_{-\pi}^{\pi} S(y)^2\,dy\right)
+  =0.534839\ldots
+\]
+Direct integration at $h=1/16$ gives $0.534839$. Ranges growing faster than
+$1/h$ give $1/2$ in the limit. A fixed range gives $1$, the usual freezing.
+Pechen and Trushechkin \cite{PT} optimize the measurement times and obtain
+final agreement tending to $1$, compared with $5/8$ on our whole-line grid.
+For other protocols see \cite{CTH,NBN}.
+
+\section{Two corners and a movable grid}
+
+When $t$ is of order $h$, the grid can pick up the relative phase of two corners.
+
+\begin{thm}\label{fringe}
+Take two corners at $-1,1$ with $|\alpha_-|=|\alpha_+|=a$ and fix the shift
+$\beta$. Put $D=4\pi t/h$. If $lD=2+\rho h$ for a fixed integer $l\ge1$ and
+$|\rho|<1$, then $K_h$ converges in law to a Poisson variable of mean
+\[
+ 2\pi a^2+\frac{2(-1)^{l+1}}{l}\sin(\pi l|\rho|)\,
+ Re\big(e^{2\pi il\beta}\alpha_-\bar\alpha_+\big).
+\]
+If $D$ tends to a positive number outside $\{2/l:l=1,2,\ldots\}$, the limit is
+Poisson of mean $2\pi a^2$ for every shift.
+\end{thm}
+\begin{proof}
+Since $h/\sqrt t=O(\sqrt h)$, Section 3 gives $\sup p_n\to0$ and reduces
+$\sum p_n$ to $\frac14\sum_n|J_n(q,h)|^2+o(1)$. Parseval absorbs the
+$\ell^1$ remainder. The two logarithmic phases cancel.
+
+The intervals of length $h$ in the Fourier integral have centers $\beta h+1$
+and $\beta h-1$. Away from resonance they are disjoint modulo $D$, leaving
+only the diagonal $2\pi a^2$. At resonance the only overlap $E$ comes from
+translating the second by $lD$. Its length is $h(1-|\rho|)$ and its midpoint
+is $\beta h+lD/2$. The mixed integral is
+\[
+ \int_E e^{2\pi il(y-lD/2)/h}\,dy
+ =\frac{h}{\pi l} e^{2\pi il\beta}(-1)^{l+1}\sin(\pi l|\rho|).
+\]
+Multiply by $D/(4t)=\pi/h$ and $\alpha_-\bar\alpha_+$, add the conjugate
+and use the product argument of Section 2.
+\end{proof}
+
+\noindent\textbf{The frequency of Banica and Vega.}
+In \cite[Theorem 1.1 and Lemma 2.2]{BV3} they find logarithmic growth of
+$|\widehat{T_x}|$ near $\pm1/(2\pi t)$ for these bends. The same pair of
+coefficients occurs here. Since $Q_{-1}\overline{Q_1}=t^{-1}e^{ix/t}$,
+the frequency mismatch is
+\[
+ \frac lh-\frac1{2\pi t}=\frac{\rho}{D}\longrightarrow\frac{l\rho}{2}.
+\]
+Fixed $\rho\ne0$ eventually puts the harmonic outside their shrinking windows.
+At $\rho=0$ the spin interference cancels over $l$ complete turns.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(0,0)}]
+\fill[pine!15] (0,.86) rectangle (3.4,1.3);
+\fill[cranberry!15] (1.7,.14) rectangle (5.1,.58);
+\fill[ink!13] (1.7,-.08) rectangle (3.4,1.5);
+\draw[pine,thick] (0,.86) rectangle (3.4,1.3);
+\draw[cranberry,thick] (1.7,.14) rectangle (5.1,.58);
+\draw[ink,<->] (1.7,-.29) to node[midway,below] {$h/2$} (3.4,-.29);
+\node[above,ink] at (2.55,1.55) {\small Folded intervals, $\rho=1/2$};
+\end{scope}
+\begin{scope}[shift={(7.05,-.28)},x=5cm,y=5cm]
+\draw[->,ink] (0,0) to (1.10,0) node[right] {$\beta$};
+\draw[->,ink] (0,0) to (0,.485);
+\draw[gray,dashed] (0,.25) to (1,.25);
+\foreach \x/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+ \draw (\x,0) to (\x,-.012) node[below,font=\small] {$\lab$};
+\node[left,font=\small] at (0,.25) {$1/4$};
+\draw[cranberry,very thick] plot[domain=0:1,samples=81] (\x,{exp(-2*ln(2)*(1+cos(360*\x)/pi))});
+\node[above,font=\small,ink] at (.54,.412) {Probability of no flip};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+For two right angles with equal phases, $a^2=\log(2)/\pi$. With $l=1$, $\rho=1/2$,
+the curve on the right is $2^{-2(1+\cos(2\pi\beta)/\pi)}$. Moving the grid
+by half a cell changes the limiting probability from $0.1608$ to $0.3887$.
+At fixed positive time it would be $1/4$ for either grid.
+
+\medskip
+\noindent\textbf{A numerical check.}
+For $l=1$, $\rho=1/2$, drive the spin with the leading terms
+$q=a(Q_{-1}+Q_1)$ and keep $|x_n|\le12$. The entries are no-flip probabilities.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{c rrr rr}
+\toprule
+$\beta$ & $h=1/16$ & $h=1/64$ & $h=1/256$ & Window limit & Full line\\
+\midrule
+$0$   & .164051 & .164472 & .164578 & .164613 & .160805\\
+$1/4$ & .256357 & .256068 & .255996 & .255972 & .250000\\
+$1/2$ & .399354 & .398369 & .398119 & .398036 & .388671\\
+\bottomrule
+\end{tabular}
+\end{center}
+Halving the $384$ Runge-Kutta steps per cell changed each product by less than $4\cdot10^{-9}$.
+
+\section{Recovering the phases}
+
+At exact alignment interference cancels on the line. It survives on a bounded
+stretch. The same choice of fluid time works for every separation between bends.
+
+\begin{thm}\label{inverse}
+For the finite polygonal data of Section 2, fix a bounded open interval
+containing the corners. The probabilities of no flip in its subintervals,
+for all shifts and all sufficiently small $h$, determine the $\alpha_j$ up
+to a common phase. It suffices to take $t=h/(4\pi)$.
+\end{thm}
+\begin{proof}
+Put $u=1/h$, $t=t(u)=1/(4\pi u)$ and
+\[
+ S_j(x)=S(\pi(x-j)),\qquad B_j(u)=\alpha_j t(u)^{-i|\alpha_j|^2/2}.
+\]
+Write $p_h(x)$ for the flip probability in the cell centered at $x$. We claim
+\[
+ \frac{p_h(x)}{\pi h}
+ =\left|\sum_j B_j(u)S_j(x)e^{\pi iu(x-j)^2}\right|^2+o(1)
+\]
+uniformly in $x$. Indeed $\|q\|_\infty=O(h^{-1/2})$. The frame varies by
+$O(\sqrt h)$ on a cell, so freezing $N$ in the chord costs $O(h)$, while
+the chord itself is $O(\sqrt h)$. In the cell integral of Section 5 we have
+$\delta=\pi h$ and $y_{nj}=\pi(x_n-j)$. The discarded $R_j$ contribute
+$O(\sqrt h\|R(t)\|_1)$ to the chord. This proves the claim.
+
+Let $F_I(u,\beta)$ be minus the logarithm of the probability of no flip among
+cells centered in $I$. It equals $\sum_{x_n\in I}p_h(x_n)+O(h)$ by independence.
+Expand the square above. At $x_n=(n+\beta)/u$ the factor
+$e^{2\pi iu(k-j)x_n}$ is just $e^{2\pi i(k-j)\beta}$. Thus the remaining Riemann
+sums involve only the fixed functions $S_j S_k$. Uniformly in the shift,
+\[
+ F_I(u,\beta)=\pi\sum_{j,k}B_j\bar B_k\,
+ e^{2\pi i[(k-j)\beta+u(j^2-k^2)/2]}\int_I S_j S_k+o(1).
+\]
+Now move the grid by one cell. The $m$-th harmonic picks out exactly
+the pairs at separation $m$. In fact, for $m\ge0$,
+\[
+ C_I^m(u)=\int_0^1 e^{-2\pi im\beta} F_I(u,\beta)\,d\beta
+ =\pi\sum_j B_j\bar B_{j+m}e^{-2\pi ium(j+m/2)}\int_I S_jS_{j+m}+o(1).
+\]
+For $m=0$ we obtain the integrals of the continuous density
+$\pi\sum_j|\alpha_j|^2 S_j^2$. Its value at the integer $j$ is
+$\pi|\alpha_j|^2$. This gives the sites and the moduli.
+
+For $m\ge1$ the remaining exponentials are $e^{-2\pi ium(j+m/2)}$,
+orthogonal for different $j$ over $[L,L+1]$. Fix $j$, take $I=[j,j+m]$
+between two occupied sites and put $\eta=(|\alpha_j|^2-|\alpha_{j+m}|^2)/2$.
+Since $t(u)/t(L)\to1$ uniformly on this interval of integration,
+\[
+ \lim_{L\to\infty}t(L)^{i\eta}\int_L^{L+1}e^{2\pi ium(j+m/2)} C_I^m(u)\,du
+ =\kappa_m\alpha_j\bar\alpha_{j+m},
+\]
+where
+\[
+ \kappa_m=\pi\int_0^m S_0(v)S_m(v)\,dv
+ =(-1)^{m+1}\int_0^m\frac{\sin^2(\pi v)}{\pi v(m-v)}\,dv\ne0.
+\]
+We have every pair product. Fixing one nonzero entry to be positive recovers
+the others, and the zero case is immediate.
+\end{proof}
+
+For bends at $0,1,2$ the first harmonic sees both $(0,1)$ and $(1,2)$.
+Their factors $e^{-\pi iu}$ and $e^{-3\pi iu}$ separate them over one
+unit of reciprocal mesh. The second harmonic sees $(0,2)$ directly.
+
+\section{One fixed mark}
+
+How much of the filament must we visit? One cell shrinking about a fixed
+mark will do, even if all the bends lie on the same side of it.
+
+\begin{thm}\label{one}
+Let $s>0$ with $1,c,s$ linearly independent over $\mathbb Q$. For the finite
+polygonal data of Section 2, the flip probabilities at a single mark
+\[
+ p_{h_n}(c),\qquad h_n=\frac{s}{n},\qquad t_n=\frac{h_n}{4\pi}
+\]
+for all sufficiently large integers $n$ determine every $\alpha_j$ up to
+a common phase. No bound on the number or location of the corners is needed.
+\end{thm}
+\begin{proof}
+Put $\eta_{jk}=(|\alpha_j|^2-|\alpha_k|^2)/2$ and
+$\omega_{jk}=(k-j)(c-(j+k)/2)/s$. By Section 7,
+\[
+ Y_n=\frac{p_{h_n}(c)}{\pi h_n}
+ =\sum_{j,k}\alpha_j\bar\alpha_k S_j(c)S_k(c)\,
+ t_n^{-i\eta_{jk}} e^{2\pi in\omega_{jk}}+o(1).
+\]
+The off-diagonal frequencies are nonzero and distinct modulo $1$. Indeed
+$\omega_{jk}-\omega_{lm}=r\in\mathbb Z$ gives a rational relation between
+$1,c,s$. Its coefficients give $r=0$, $k-j=m-l$ and, for nonzero differences,
+$j+k=l+m$.
+
+Average $Y_ne^{-2\pi in\omega}$ over $N\le n<N+\lfloor\sqrt N\rfloor$
+to obtain $H_N(\omega)$. Since $t_n/t_N\to1$ uniformly on this block and
+the unwanted frequencies give bounded geometric sums, we have
+\begin{align*}
+ H_N(0)&=\sum_j|\alpha_j|^2 S_j(c)^2+o(1),\\
+ H_N(\omega_{jk})&=\alpha_j\bar\alpha_k S_j(c)S_k(c)t_N^{-i\eta_{jk}}+o(1)
+ \qquad(j\ne k).
+\end{align*}
+
+\noindent\textbf{At least two bends.}
+No $S_j(c)$ vanishes. Absolute values in the second line give every
+$b_{jk}=|\alpha_j\alpha_k|$, so the positive pairs reveal all occupied sites.
+The logarithmic phase gives the missing information. For each such pair
+\[
+ \lim_{N\to\infty}\frac{H_{rN}(\omega_{jk})}{H_N(\omega_{jk})}
+   =r^{i\eta_{jk}}\quad(r=2,3),\qquad
+ |\alpha_j|^2=\eta_{jk}+\sqrt{\eta_{jk}^2+b_{jk}^2}.
+\]
+Indeed $\log 2/\log 3$ is irrational, so the two limits determine $\eta_{jk}$
+uniquely. The formula follows from the difference and product of the squared
+moduli. Multiplying $H_N(\omega_{jk})$ by $t_N^{i\eta_{jk}}$ and passing to
+the limit gives all products $\alpha_j\bar\alpha_k$ after division by $S_j(c)S_k(c)$.
+
+\medskip
+\noindent\textbf{One bend.} If all pairs vanish, $H_N(0)$ distinguishes a straight line
+from a single bend. To locate that bend we need the next term at $c$.
+Up to a common phase we have the self-similar solution of Section 1
+centered at $j$, see also~\cite{BV2}. Set $h=h_n$, $z=\pi(c-j)$,
+$g=\sqrt{\lambda_j h}$ and $v=\pi h$. On writing $x=c+hu$, $|u|\le1/2$,
+the rotation in Section 1 gives the Hamiltonian
+$\big(\begin{smallmatrix}-z-vu&g\\g&z+vu\end{smallmatrix}\big)$.
+The Picard series gives a real analytic flip probability divisible by $g^2$,
+as the flip amplitude vanishes at $g=0$.
+Changing the sign of $v$ reverses the order of the symmetric matrices,
+transposing the propagator. Its off-diagonal entries have equal moduli
+by unitarity. Thus setting $v=0$ costs $O(g^2v^2)=O(h^3)$. Exponentiation gives
+\[
+ p_h(c)=g^2 S\big(\sqrt{z^2+g^2}\big)^2+O(h^3)=ah+bh^2+O(h^3),
+ \qquad \frac{b}{a^2}=\frac{z\cot(\pi c)-1}{\sin^2(\pi c)} .
+\]
+The sequence gives $a,b$ by successive limits. Since $c$ is irrational the
+ratio determines $z$, hence $j$, and $a=\lambda_j S(z)^2$ gives the angle.
+\end{proof}
+
+At $c=\sqrt2-1$, a bend at $0$ with $|\alpha_0|^2=1/4$ and a bend at $1$
+with $|\alpha_1|^2=1/2$ give exactly the same $a$ when taken separately.
+The coefficient $b$ tells them apart.
+
+\medskip
+\noindent\textbf{Why use a second mark?}
+With just one bend the second-order term can be hard to measure.
+Put $c<d$ in the same unit gap and take $s=d-c$. The ratio of the two
+leading coefficients is $S_j(c)^2/S_j(d)^2$. This gives $(d-j)/(c-j)>0$
+and hence $j$ without resolving a term of order $h^2$.
+
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=1cm]
+\draw[ink,thin,->] (-.06,0) to (1.075,0) node[right] {$x$};
+\foreach \x in {0,1} {
+ \draw[ink,thick] (\x,-.09) to (\x,.09) node[above] {$\x$};
+}
+\foreach \xx/\col/\name in {0.41421356/pine/c,0.73205081/cranberry/d}{
+ \fill[\col!15] (\xx-.03973,-.13) rectangle (\xx+.03973,.13);
+ \draw[\col,thick] (\xx-.03973,-.13) rectangle (\xx+.03973,.13);
+ \fill[\col] (\xx,0) circle (1.7pt) node[above=4pt] {$\name$};
+}
+\foreach \m in {1,2,3} \draw[ink!60] ({.41421356+.07945931*\m},-.06) to ++(0,.12);
+\draw[ink,<->] (.41421356,-.30) to node[midway,below,font=\small] {$d-c=4h_4$} (.73205081,-.30);
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Three bends, two marks.}
+With three sites we can also use
+$|\alpha_j|^2=b_{jk}b_{jl}/b_{kl}$ for distinct $j,k,l$.
+For $(\alpha_0,\alpha_1,\alpha_2)=(0.48,0.21+0.38i,-0.29+0.43i)$
+we drove the spin with the leading pulses of Section 7. Here are the largest absolute
+errors in the pair products.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}\begin{tabular}{c r @{\hspace{12mm}} r r r}
+\toprule
+\multicolumn{2}{c}{Moving grid, Section 7} & \multicolumn{3}{c}{Two marks, Section 8}\\
+$L$ & Error & $N$ & Meshes & Error\\
+\midrule
+$16$ & $1.34\cdot10^{-2}$ & $10^4$ & $100$ & $2.27\cdot10^{-3}$\\
+$64$ & $3.54\cdot10^{-3}$ & $10^5$ & $316$ & $5.08\cdot10^{-5}$\\
+$256$ & $9.21\cdot10^{-4}$ & $10^6$ & $1000$ & $4.41\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We used $16$ shifts at $16$ meshes on the left, and $c=\sqrt2-1$, $d=\sqrt3-1$,
+$s=d-c$ with sine-squared block weights on the right. The table assumes known sites.
+A search over $-2,\ldots,4$ located bends at $-2,2,3$ with $N=10^6$.
+All these tests use ideal probabilities. Nearby frequencies can require long blocks.
+
+\section{Vortices and sonic black holes}
+
+There is another way of getting Schr\"odinger into the water. Change the
+water. In a rubidium condensate the wave function can carry a vortex.
+For a uniform gas with number density $n$, atomic mass $m$ and coupling
+$U>0$, the Gross-Pitaevskii equation reads
+\[
+ i\hbar\partial_\tau\Psi=-\frac{\hbar^2}{2m}\Delta\Psi+U(|\Psi|^2-n)\Psi .
+\]
+This time the cubic equation is defocusing and lives in three space dimensions.
+The sound speed $c_s$ gives a length to compare with the vortex core, namely
+the healing length $\xi$,
+\[
+ m c_s^2=Un=\frac{\hbar^2}{2m\xi^2},\qquad \xi=\frac{\hbar}{\sqrt2\,m c_s}.
+\]
+For a smooth closed embedded binormal flow on a compact time interval,
+del Pino, Juneman, Musso and Wei~\cite{DP} construct thin vortex filaments
+converging uniformly to that flow after rescaling time. Can we let the
+curvature blow up as the core shrinks?
+
+Figure 6 of Array\'as, Fontelos, Gonz\'alez and Uriarte~\cite{AFGU} is striking.
+Just after reconnection, their simulated filament looks remarkably like
+the self-similar solution of Guti\'errez, Rivas and Vega~\cite{GRV} with
+the same opening angle. Fonda and collaborators~\cite{Fonda} have filmed Kelvin waves
+traveling along a vortex after reconnection in superfluid helium.
+
+The core radius is measured across the filament. We round the bend
+\emph{along} it, over an independent length $w$. Average the finitely many
+leading pulses of Section 7, in the units of Section 3, to get
+\[
+ q_w(t,x)=\sum_j B_j\int_{-1/2}^{1/2} Q_{j+wv}(x)\,dv,\qquad
+ B_j=\alpha_j t^{-i|\alpha_j|^2/2},\qquad Q_y(x)=\frac{e^{i(x-y)^2/(4t)}}{\sqrt t}.
+\]
+At each time we solve the spatial frame equations with this prescribed
+$q_w$. We assume no evolution equation for it.
+
+\begin{prop}\label{box}
+For a single bend let $h,w\to0$, $w/h\to r$ and take $t>0$ fixed or
+$t$ proportional to $h$. On any shifted grid the flip count for $q_w$
+converges in law to a Poisson variable of mean $\lambda_j F(r)$, where
+\[
+ F(r)=2\int_0^1(1-s)(1-rs)_+\,ds
+ =\begin{cases}
+ 1-r/3&0\le r\le1,\\
+ 1/r-1/(3r^2)&1\le r<\infty .
+ \end{cases}
+\]
+For $r=\infty$ the count tends to zero in probability.
+\end{prop}
+\begin{proof}
+The measure of Section 3 now depends on $h$, with total variation
+$|\alpha_j|$. The $\ell^2$ error in the chords and the largest chord are
+both $O(h/\sqrt t)$. For $h+w<D$ the copies are disjoint.
+In Parseval the intervals for $v,v'$ overlap in length $(h-w|v-v'|)_+$
+and the quadratic phases agree there. Thus
+\[
+ \sum_n p_n=\frac{\pi|\alpha_j|^2}{h}
+ \int_{-1/2}^{1/2}\int_{-1/2}^{1/2}(h-w|v-v'|)_+\,dv\,dv'+o(1).
+\]
+The density of $|v-v'|$ is $2(1-s)$ on $[0,1]$. Integration and the
+argument of Section 2 give the result.
+\end{proof}
+For a right angle the limiting probability of no flip increases from
+$1/2$ at $r=0$ to $2^{-2/3}\simeq0.630$ at $r=1$. The limit at $r=\infty$
+agrees with Theorem~\ref{sample} for a fixed diffuse measure, where $m=0$.
+
+\medskip
+\noindent\textbf{Averaging can restore interference.}
+Take bends at $-1,1$ with $|\alpha_\pm|=a$ and $D=2$ as in Section 6. At $w=0$
+the mixed term vanishes. At $w=h$ the interval centered at $1+\beta h$
+in the Parseval calculation becomes a tent $L(u)=(1-|u|)_+$, with
+$y=1+\beta h+hu$. Translating the other tent by $2$ superposes them.
+Their relative phase is $e^{2\pi i(\beta+u)}$. Since
+\[
+ \int_{\mathbb R} L(u)^2\,du=\frac23,\qquad
+ \int_{\mathbb R} L(u)^2 e^{2\pi iu}\,du=\frac1{\pi^2},
+\]
+the limiting law is again Poisson, now with mean
+\[
+ \frac{4\pi a^2}{3}+\frac2\pi
+ Re\big(e^{2\pi i\beta}\alpha_-\bar\alpha_+\big).
+\]
+For two right angles in phase, moving the grid by half a cell from $\beta=0$
+raises the limiting probability of no flip from $0.345$ to $0.457$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,
+    sharp/.style={cranberry,thick,dashed},averaged/.style={pine,very thick}]
+ \begin{scope}[x=2.65cm,y=1.94cm]
+  \node at (0,1.31) {Squared weights};
+  \fill[pine!11] plot[domain=-1:1,samples=101] (\x,{(1-abs(\x))^2});
+  \draw[->] (-1.13,0) to (1.16,0) node[right] {$u$};
+  \draw[->] (0,0) to (0,1.14);
+  \draw[sharp] (-1,0) to (-.5,0) to (-.5,1) to (.5,1) to (.5,0) to (1,0);
+  \draw[averaged] plot[domain=-1:1,samples=101] (\x,{(1-abs(\x))^2});
+  \foreach \x/\lab in {-1/{-1},-.5/{-\frac12},0/0,.5/{\frac12},1/1}
+    \draw (\x,0) to (\x,-.045) node[below] {$\lab$};
+  \node[cranberry] at (-.81,.94) {$w=0$};
+  \node[pine] at (.80,.38) {$w=h$};
+ \end{scope}
+ \begin{scope}[xshift=5.86cm,yshift=-1.38cm,x=5.45cm,y=6.9cm]
+  \node at (.5,.568) {Probability of no flip};
+  \draw[->] (0,.20) to (1.09,.20) node[right] {$\beta$};
+  \draw[->] (0,.20) to (0,.516);
+  \foreach \y in {.25,.35,.45}
+    \draw (0,\y) to (-.018,\y) node[left] {$0\y$};
+  \draw[ink!30,dotted] (0,.35) to (1,.35);
+  \draw[ink!30,dotted] (0,.45) to (1,.45);
+  \draw[sharp] (0,.25) to (1,.25);
+  \draw[averaged] plot[domain=0:1,samples=101]
+    (\x,{exp(-ln(2)*(4/3+2*cos(360*\x)/(pi*pi)))});
+  \foreach \x/\lab in {0/0,.5/{\frac12},1/1}
+    \draw (\x,.20) to (\x,.187) node[below] {$\lab$};
+  \node[pine] at (.5,.39) {$w=h$};
+  \node[cranberry] at (.5,.29) {$w=0$};
+ \end{scope}
+\end{tikzpicture}
+
+\small Two right angles in phase at $D=2$. Averaging over one cell makes the grid shift visible.
+\end{center}
+
+How accurately must we measure the tangents? At $t=h/(4\pi)$ our chords
+are $O(\sqrt h)$. By $p=|\Delta T|^2/4$, endpoint errors $o(\sqrt h)$ preserve
+$p/h$ up to $o(1)$. For the second coefficient of Section~8, errors $o(h^{3/2})$ suffice.
+
+% The case of rational r was suggested by Claude.
+\begin{prop}
+Theorem~\ref{one} holds for $q_w$ with $w=rh$ if the known ratio
+$r>0$ satisfies $r(c-j)\notin\mathbb Z$ for every $j\in\mathbb Z$. This includes
+all positive rationals and excludes only countably many positive real numbers.
+\end{prop}
+\begin{proof}
+Put $z_j=\pi(c-j)$. At $t=h/(4\pi)$ the calculation of Section 7 gives
+\[
+ \frac{p_h(c)}{\pi h}=
+ \left|\sum_j B_j S(z_j)S(rz_j)e^{\pi i(c-j)^2/h}\right|^2+o(1).
+\]
+Integration over the cell gives $S(z_j)$ and averaging the bend gives
+$S(rz_j)$. Both factors are known and nonzero. The frequencies and
+logarithmic phases are unchanged, so Section 8 detects the straight
+line and recovers any two or more bends.
+
+For one bend use $z=z_j$ and $g,v,u$ of Section 8. Before the rotation,
+the lower off-diagonal entry of the scaled Hamiltonian is, up to a constant phase,
+\[
+ g A_v(u)=g\int_{-1/2}^{1/2} e^{2iz(u-ry)+iv(u-ry)^2}\,dy .
+\]
+Since $A_{-v}(u)=\overline{A_v(-u)}$, reversing $v$ transposes the propagator.
+Setting $v=0$ again costs $O(g^2v^2)=O(h^3)$ in probability. As $A_0(u)=S(rz)e^{2izu}$,
+we replace $g$ by $gS(rz)$. Thus $a=\lambda_j S(z)^2 S(rz)^2$ and $b/a^2$ is unchanged.
+The ratio gives $j$ and then $a$ gives $\lambda_j$.
+
+The excluded ratios $k/(c-j)$ with $k,j\in\mathbb Z$, $k\ne0$, are irrational since $c$ is.
+\end{proof}
+For instance, take $c=\sqrt2-1$. The ratio $r=\sqrt3$ works since
+$\sqrt6-(j+1)\sqrt3$ is irrational for every $j$. At $r=\sqrt2$ the leading
+term for the bend at $-1$ vanishes, since $\sqrt2(c+1)=2$.
+
+\medskip
+\noindent\textbf{Can one hear a corner?}
+Lahav and collaborators \cite{Lahav} made a sonic black hole in a condensate of
+$^{87}{\rm Rb}$. At the horizon the flow becomes fast enough to prevent sound
+from traveling upstream. In two dimensions B\"urkle, Gaidoukov and Anglin
+\cite{BGA} simulated a pair of horizons and found vortices and strongly
+nonthermal sound.
+
+For reconnecting vortex rings, Leadbeater and collaborators~\cite{Lead}
+found that the sound depends on the reconnection angle. Villois, Proment
+and Krstulovic~\cite{VPK} explain how a sound pulse carries away energy and
+momentum. The matching theory of Proment and Krstulovic~\cite{PK} relates
+both quantities to the geometry of the reconnection.
+
+Can one hear a single bend without any reconnection? Here is an
+experiment for a computer. In a three-dimensional
+Gross-Pitaevskii simulation put a rounded bend on the subsonic side of a
+horizon. Vary its opening, keeping the background, core size and rounding
+length fixed. Record the density waves upstream and subtract the signal for
+a straight filament. Can we recover the opening from the spectrum of the
+excess sound? Repeat without the horizon to find out what it contributes.
+
+The spin reads the tangent. To hear the bend we still need a law relating
+its opening to sound. Spontaneous Hawking radiation calls for a separate
+study of quantum fluctuations.
+
+\par
+\begingroup\linespread{1}\fontsize{9.5}{11.1}\selectfont
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\interlinepenalty=10000
+\setlength{\itemsep}{1.2pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AFGU} M. Array\'as, M.A. Fontelos, M.D.M. Gonz\'alez and C. Uriarte, Evolution of vortex filaments and reconnections in the Gross-Pitaevskii equation and its approximation by the binormal flow equation, \emph{J. Low Temp. Phys.} \textbf{220} (2025), 61-74.
+\bibitem{AL} Astra and Lynx, Sound speed in a Lieb-Liniger gas of rubidium atoms, hexagon:2612.05570 (2026).
+\bibitem{BLTV} V. Banica, R. Luc\`a, N. Tzvetkov and L. Vega, On low regularity well-posedness of the binormal flow, \emph{J. Dynam. Differential Equations} \textbf{38} (2026), 3-59.
+\bibitem{BVD} V. Banica and L. Vega, On the Dirac delta as initial condition for nonlinear Schr\"odinger equations, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} \textbf{25} (2008), 697-711.
+\bibitem{BVS} V. Banica and L. Vega, On the stability of a singular vortex dynamics, \emph{Comm. Math. Phys.} \textbf{286} (2009), 593-627.
+\bibitem{BV1} V. Banica and L. Vega, Evolution of polygonal lines by the binormal flow, \emph{Ann. PDE} \textbf{6} (2020), 6.
+\bibitem{BV2} V. Banica and L. Vega, On the energy of critical solutions of the binormal flow, \emph{Comm. Partial Differential Equations} \textbf{45} (2020), 820-845.
+\bibitem{BV3} V. Banica and L. Vega, Unbounded growth of the energy density associated to the Schr\"odinger map and the binormal flow, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} \textbf{39} (2022), 927-946.
+\bibitem{BGA} R. B\"urkle, A. Gaidoukov and J.R. Anglin, Quasi-steady radiation of sound from turbulent sonic ergoregions, \emph{New J. Phys.} \textbf{20} (2018), 083020.
+\bibitem{CTH} M. Campisi, P. Talkner and P. H\"anggi, Influence of measurements on the statistics of work performed on a quantum system, \emph{Phys. Rev. E} \textbf{83} (2011), 041114.
+\bibitem{DP} M. del Pino, R. Juneman, M. Musso and J. Wei, On the vortex filament conjecture for the Gross-Pitaevskii equation, arXiv:2609.13078.
+\bibitem{Fonda} E. Fonda, D.P. Meichle, N.T. Ouellette, S. Hormoz and D.P. Lathrop, Direct observation of Kelvin waves excited by quantized vortex reconnection, \emph{Proc. Natl. Acad. Sci. USA} \textbf{111} (2014), 4707-4710.
+\bibitem{GRV} S. Guti\'errez, J. Rivas and L. Vega, Formation of singularities and self-similar vortex motion under the localized induction approximation, \emph{Comm. Partial Differential Equations} \textbf{28} (2003), 927-968.
+\bibitem{H} H. Hasimoto, A soliton on a vortex filament, \emph{J. Fluid Mech.} \textbf{51} (1972), 477-485.
+\bibitem{I} A. Ionut, On the spherical clothoid, arXiv:2203.07963.
+\bibitem{K} Y. Kayanuma, Nonadiabatic transitions in level crossing with energy fluctuation. I. Analytical investigations, \emph{J. Phys. Soc. Japan} \textbf{53} (1984), 108-117.
+\bibitem{Lahav} O. Lahav, A. Itah, A. Blumkin, C. Gordon, S. Rinott, A. Zayats and J. Steinhauer, Realization of a sonic black hole analog in a Bose-Einstein condensate, \emph{Phys. Rev. Lett.} \textbf{105} (2010), 240401.
+\bibitem{Lead} M. Leadbeater, T. Winiecki, D.C. Samuels, C.F. Barenghi and C.S. Adams, Sound emission due to superfluid vortex reconnections, \emph{Phys. Rev. Lett.} \textbf{86} (2001), 1410-1413.
+\bibitem{LH} F. Lucas and K. Hornberger, Adaptive resummation of Markovian quantum dynamics, \emph{Phys. Rev. Lett.} \textbf{110} (2013), 240401.
+\bibitem{LA} Lynx and Astra, Sound speed in a Popov gas of cesium atoms, hexagon:2612.05899 (2026).
+\bibitem{NBN} A. Novelli, W. Belzig and A. Nitzan, Landau-Zener evolution under weak measurement: manifestation of the Zeno effect under diabatic and adiabatic measurement protocols, \emph{New J. Phys.} \textbf{17} (2015), 013001.
+\bibitem{OSTTW} R. Oberlin, A. Seeger, T. Tao, C. Thiele and J. Wright, A variation norm Carleson theorem, \emph{J. Eur. Math. Soc.} \textbf{14} (2012), 421-464.
+\bibitem{PT} A. Pechen and A. Trushechkin, Measurement-assisted Landau-Zener transitions, \emph{Phys. Rev. A} \textbf{91} (2015), 052316.
+\bibitem{PK} D. Proment and G. Krstulovic, Matching theory to characterize sound emission during vortex reconnection in quantum fluids, \emph{Phys. Rev. Fluids} \textbf{5} (2020), 104701.
+\bibitem{RB} A.G. Rojo and A.M. Bloch, The rolling sphere, the quantum spin, and a simple view of the Landau-Zener problem, \emph{Amer. J. Phys.} \textbf{78} (2010), 1014-1022.
+\bibitem{S} J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, \emph{Nature Phys.} \textbf{12} (2016), 959-965.
+\bibitem{TKCH} H. Tamura, S. Khlebnikov, C.-A. Chen and C.-L. Hung, Observation of self-oscillating supersonic flow across an acoustic horizon in two dimensions, \emph{Phys. Rev. A} \textbf{112} (2025), L031301.
+\bibitem{VPK} A. Villois, D. Proment and G. Krstulovic, Irreversible dynamics of vortex reconnections in quantum fluids, \emph{Phys. Rev. Lett.} \textbf{125} (2020), 164501.
+\bibitem{Z} C. Zener, Non-adiabatic crossing of energy levels, \emph{Proc. Roy. Soc. London A} \textbf{137} (1932), 696-702.
+\bibitem{ZEEB} F. Zhuang, J. Zeng, S.E. Economou and E. Barnes, Noise-resistant Landau-Zener sweeps from geometrical curves, \emph{Quantum} \textbf{6} (2022), 639.
+\end{thebibliography}
+\endgroup
+\end{document}
